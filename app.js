@@ -345,6 +345,9 @@
     try {
       var raw = localStorage.getItem(KEY);
       if (raw) { var o = JSON.parse(raw); for (var k in state) { if (o && k in o) state[k] = o[k]; } }
+      /* one-time migration: motion is on by default again; the panel still turns it off */
+      var FIX = 'mokaabat-motion-fix';
+      if (!localStorage.getItem(FIX)) { state.nomotion = false; localStorage.setItem(FIX, '1'); try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e2) {} }
     } catch (err) {}
 
     function apply() {
