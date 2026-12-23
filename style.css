@@ -927,3 +927,26 @@ body.menu-open .menu,[dir="ltr"] body.menu-open .menu{clip-path:inset(0 0 0 0)}
 
 .cube-cluster{transform:translateY(-10px)}
 @media (max-width:920px){.hero-doc{inset-block-end:0;inset-inline-start:auto;inset-inline-end:4px}}
+
+/* ================= v17: living icons, living logo ================= */
+.brand img{animation:logoBob 6s ease-in-out infinite;transform-origin:50% 85%;will-change:transform}
+.foot-brand img{animation:logoBob 7.5s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes logoBob{0%,100%{transform:translateY(0) rotate(0) scale(1)}28%{transform:translateY(-4px) rotate(-4deg) scale(1.03)}55%{transform:translateY(0) rotate(3deg) scale(1)}78%{transform:translateY(-2px) rotate(-1.5deg) scale(1.02)}}
+.brand:hover img,.foot-brand:hover img{animation:logoPop .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes logoPop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.12) rotate(-7deg)}100%{transform:scale(1) rotate(0)}}
+.svc-ico{transition:transform .35s ease}
+.svc-ico svg{animation:icoBob 5s ease-in-out infinite;transform-origin:50% 50%}
+.svc:nth-child(2n) .svc-ico svg{animation-delay:-1.3s}
+.svc:nth-child(3n) .svc-ico svg{animation-delay:-2.6s}
+.svc:nth-child(4n) .svc-ico svg{animation-delay:-3.7s}
+@keyframes icoBob{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-3.5px) rotate(-7deg)}70%{transform:translateY(1px) rotate(3deg)}}
+.svc:hover .svc-ico svg{animation:icoSpin .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes icoSpin{0%{transform:rotate(0) scale(1)}55%{transform:rotate(-22deg) scale(1.14)}100%{transform:rotate(0) scale(1)}}
+.menu-list a svg,.menu-chips a svg,.menu-wa svg{animation:icoBob 4.6s ease-in-out infinite}
+.menu-list a:nth-child(2n) svg,.menu-chips a:nth-child(2n) svg{animation-delay:-1.4s}
+.menu-list a:nth-child(3n) svg,.menu-chips a:nth-child(3n) svg{animation-delay:-2.7s}
+.contact-actions .btn svg,.c-ico svg,.cred-ico svg{animation:icoBob 5.4s ease-in-out infinite}
+.step-n{animation:stepGlow 4.4s ease-in-out infinite}
+.step:nth-child(2n) .step-n{animation-delay:-1.6s}
+@keyframes stepGlow{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--orange) 12%,transparent)}}
+html.a11y-nomotion .brand img,html.a11y-nomotion .foot-brand img,html.a11y-nomotion .svc-ico svg,html.a11y-nomotion .menu-list a svg,html.a11y-nomotion .step-n,html.a11y-nomotion .hero-doc{animation:none !important}
