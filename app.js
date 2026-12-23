@@ -158,7 +158,7 @@
   var heroCube = document.getElementById('heroCube');
   if (heroCube) {
     var slot = heroCube.parentNode;
-    var crx = -14, cry = 0, spin = 0, drag = false, lx = 0, ly = 0, wasDrag = false;
+    var crx = -13, cry = -34, spin = 0, drag = false, lx = 0, ly = 0, wasDrag = false;
     var autoSpeed = 0.16;
     function paintCube() {
       heroCube.style.transform = 'rotateX(' + crx.toFixed(2) + 'deg) rotateY(' + cry.toFixed(2) + 'deg)';
