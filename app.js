@@ -214,6 +214,120 @@
     }
   });
 
+  /* ---------- intro: cubes fall, then reveal ---------- */
+  var intro = document.getElementById('intro');
+  if (intro) {
+    var introClosed = false;
+    var closeIntro = function () {
+      if (introClosed) return;
+      introClosed = true;
+      intro.classList.add('done');
+      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 900);
+    };
+    if (reduce) {
+      if (intro.parentNode) intro.parentNode.removeChild(intro);
+    } else {
+      var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+      var minHold = 1650;
+      var go = function () {
+        var held = ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
+        setTimeout(closeIntro, Math.max(0, minHold - held));
+      };
+      if (document.readyState === 'complete') go();
+      else window.addEventListener('load', go);
+      setTimeout(closeIntro, 4200);
+    }
+  }
+
+  /* ---------- falling cubes field ---------- */
+  var field = document.getElementById('cubeField');
+  if (field && !reduce) {
+    var ctx = field.getContext('2d');
+    var cubes = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var PALETTE = ['rgba(232,97,28,', 'rgba(247,194,27,', 'rgba(242,118,43,', 'rgba(107,58,78,'];
+    function sizeField() {
+      W = window.innerWidth; H = window.innerHeight;
+      field.width = Math.round(W * dpr); field.height = Math.round(H * dpr);
+      field.style.width = W + 'px'; field.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var target = Math.max(9, Math.min(24, Math.round(W / 70)));
+      while (cubes.length < target) cubes.push(newCube(true));
+      cubes.length = target;
+    }
+    function newCube(spread) {
+      var size = 9 + Math.random() * 20;
+      return {
+        x: Math.random() * (W || 1200),
+        y: spread ? Math.random() * (H || 800) : -40 - Math.random() * 200,
+        s: size,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.012,
+        vy: 0.22 + size * 0.016,
+        vx: (Math.random() - 0.5) * 0.22,
+        a: 0.10 + Math.random() * 0.18,
+        c: PALETTE[Math.floor(Math.random() * PALETTE.length)]
+      };
+    }
+    function drawCubes() {
+      if (document.hidden) { requestAnimationFrame(drawCubes); return; }
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < cubes.length; i++) {
+        var c = cubes[i];
+        c.y += c.vy; c.x += c.vx; c.rot += c.vr;
+        if (c.y - c.s > H) { cubes[i] = newCube(false); continue; }
+        if (c.x < -60) c.x = W + 50; else if (c.x > W + 60) c.x = -50;
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.c + c.a + ')';
+        var r = c.s * 0.22;
+        ctx.beginPath();
+        ctx.moveTo(-c.s / 2 + r, -c.s / 2);
+        ctx.arcTo(c.s / 2, -c.s / 2, c.s / 2, c.s / 2, r);
+        ctx.arcTo(c.s / 2, c.s / 2, -c.s / 2, c.s / 2, r);
+        ctx.arcTo(-c.s / 2, c.s / 2, -c.s / 2, -c.s / 2, r);
+        ctx.arcTo(-c.s / 2, -c.s / 2, c.s / 2, -c.s / 2, r);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(drawCubes);
+    }
+    sizeField();
+    window.addEventListener('resize', sizeField);
+    requestAnimationFrame(drawCubes);
+  }
+
+  /* ---------- cursor glow ---------- */
+  var glow = document.getElementById('cursorGlow');
+  if (glow && !reduce && window.matchMedia('(hover:hover)').matches) {
+    var gx = window.innerWidth / 2, gy = window.innerHeight / 3, tx = gx, ty = gy, on = false;
+    document.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!on) { on = true; glow.style.opacity = '1'; }
+    }, { passive: true });
+    (function glowLoop() {
+      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+      glow.style.transform = 'translate3d(' + (gx - 260) + 'px,' + (gy - 260) + 'px,0)';
+      requestAnimationFrame(glowLoop);
+    })();
+  }
+
+  /* ---------- lazy map ---------- */
+  var mapFrame = document.getElementById('mapFrame');
+  if (mapFrame) {
+    var mapIframe = mapFrame.querySelector('iframe');
+    var loadMap = function () { if (mapIframe && mapIframe.dataset.src) { mapIframe.src = mapIframe.dataset.src; } };
+    if ('IntersectionObserver' in window) {
+      var mapIO = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { loadMap(); mapIO.disconnect(); break; }
+        }
+      }, { rootMargin: '500px' });
+      mapIO.observe(mapFrame);
+    } else { loadMap(); }
+  }
+
   /* ---------- smooth anchor with header offset ---------- */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
