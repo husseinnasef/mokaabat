@@ -950,3 +950,6 @@ body.menu-open .menu,[dir="ltr"] body.menu-open .menu{clip-path:inset(0 0 0 0)}
 .step:nth-child(2n) .step-n{animation-delay:-1.6s}
 @keyframes stepGlow{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--orange) 12%,transparent)}}
 html.a11y-nomotion .brand img,html.a11y-nomotion .foot-brand img,html.a11y-nomotion .svc-ico svg,html.a11y-nomotion .menu-list a svg,html.a11y-nomotion .step-n,html.a11y-nomotion .hero-doc{animation:none !important}
+
+@media (min-width:1024px){.svc-grid{grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.4vw,20px)}}
+@media (min-width:1024px){.svc{padding:clamp(18px,1.9vw,24px)}.svc h3{font-size:1.06rem}}
