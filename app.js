@@ -161,7 +161,9 @@
     var mx = 0, my = 0, sx = 0, sy = 0, clock = 0;
     function paintCubes() {
       for (var i = 0; i < hcubes.length; i++) {
-        var el = hcubes[i], k = (i % 2 === 0) ? 1 : -1;
+        var el = hcubes[i];
+        if (el.classList.contains('hc-photo')) continue;
+        var k = (i % 2 === 0) ? 1 : -1;
         var brx = parseFloat(el.getAttribute('data-base-rx')) || -18;
         var bry = parseFloat(el.getAttribute('data-base-ry')) || -26;
         el.style.transform = 'rotateX(' + (brx + sy * k).toFixed(2) + 'deg) rotateY(' +
