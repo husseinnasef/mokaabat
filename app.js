@@ -227,7 +227,7 @@
     };
     {
       var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-      var minHold = reduce ? 1100 : 2450;
+      var minHold = reduce ? 1400 : 2800;
       var go = function () {
         var held = ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
         setTimeout(closeIntro, Math.max(0, minHold - held));
@@ -256,12 +256,12 @@
       field.width = Math.round(W * dpr); field.height = Math.round(H * dpr);
       field.style.width = W + 'px'; field.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var target = Math.max(9, Math.min(24, Math.round(W / 70)));
+      var target = Math.max(14, Math.min(34, Math.round(W / 46)));
       while (cubes.length < target) cubes.push(newCube(true));
       cubes.length = target;
     }
     function newCube(spread) {
-      var size = 9 + Math.random() * 20;
+      var size = 12 + Math.random() * 26;
       return {
         x: Math.random() * (W || 1200),
         y: spread ? Math.random() * (H || 800) : -40 - Math.random() * 200,
@@ -270,7 +270,7 @@
         vr: (Math.random() - 0.5) * 0.012,
         vy: 0.22 + size * 0.016,
         vx: (Math.random() - 0.5) * 0.22,
-        a: 0.10 + Math.random() * 0.18,
+        a: 0.16 + Math.random() * 0.22,
         c: PALETTE[Math.floor(Math.random() * PALETTE.length)]
       };
     }
