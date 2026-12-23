@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز مكعبات للتدخل المبكر | المعادي</title>
+<meta name="description" content="مركز مكعبات للتدخل المبكر في المعادي: تقييم نفسي وتربوي، تشخيص صعوبات التعلم، برامج تدخل مبكر، لغة وتواصل، علاج وظيفي، تعديل سلوك، تكامل حسي، وتوجيه أسري، مع د. أمل صابر عبد الحكيم.">
+<meta name="theme-color" content="#FBF5EE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مركز مكعبات للتدخل المبكر | المعادي">
+<meta property="og:description" content="تقييم وتشخيص وبرامج تدخل مبكر وتأهيل تخاطبي وعلاج وظيفي وتكامل حسي، مع د. أمل صابر عبد الحكيم.">
+<meta property="og:image" content="https://mokaabat.gleeze.com/og.jpg">
+<meta property="og:url" content="https://mokaabat.gleeze.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mokaabat.gleeze.com/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<!-- intro: cubes fall and stack, then the site reveals -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-stage">
+    <div class="intro-stack">
+      <i class="ic" style="--x:0px;--y:100px;--d:.10s;--c:var(--yellow)"></i>
+      <i class="ic" style="--x:59px;--y:100px;--d:.00s;--c:var(--orange)"></i>
+      <i class="ic" style="--x:118px;--y:100px;--d:.16s;--c:var(--plum-2)"></i>
+      <i class="ic" style="--x:29px;--y:50px;--d:.34s;--c:var(--orange-soft)"></i>
+      <i class="ic" style="--x:88px;--y:50px;--d:.26s;--c:var(--yellow)"></i>
+      <i class="ic" style="--x:59px;--y:0px;--d:.46s;--c:var(--orange)"></i>
+    </div>
+    <img class="intro-logo only-light" src="logo-lockup.webp" width="1000" height="674" alt="">
+    <img class="intro-logo only-dark" src="logo-lockup-dark.webp" width="1000" height="674" alt="" aria-hidden="true">
+  </div>
+</div>
+<noscript><style>.intro{display:none!important}</style></noscript>
+<canvas class="cube-field" id="cubeField" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.8 9.8 0 0 0 4.69 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm5.75 13.92c-.24.68-1.4 1.3-1.93 1.35-.5.06-1.1.08-1.77-.11a15.7 15.7 0 0 1-1.6-.6c-2.83-1.22-4.68-4.07-4.82-4.26-.14-.19-1.15-1.53-1.15-2.92s.73-2.07 1-2.36c.26-.29.57-.36.76-.36h.55c.18 0 .41-.06.64.48.24.57.81 1.98.88 2.12.07.15.12.32.02.51-.1.19-.15.31-.29.48l-.44.51c-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.13.63-.08.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.15.26.1 1.67.79 1.96.93.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-7-7 7 7 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3h2.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2A2.6 2.6 0 0 1 16.4 21C9.6 20.5 3.5 14.4 3 7.6A2.6 2.6 0 0 1 5.6 5Z" transform="translate(.6 -.4)"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20 14.4A8.4 8.4 0 0 1 9.6 4 8.4 8.4 0 1 0 20 14.4Z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.2h2.5l.4-2.9h-2.9V9.05c0-.84.23-1.41 1.44-1.41h1.53V5.06c-.27-.04-1.18-.11-2.24-.11-2.22 0-3.73 1.35-3.73 3.83v2.13H8v2.9h2.5V21h3Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.8 21 7.4v9.2L12 21.2 3 16.6V7.4L12 2.8Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 7.4 12 12l9-4.6M12 12v9.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#top" aria-label="مركز مكعبات للتدخل المبكر">
+      <img class="only-light" src="logo-mark.webp" width="620" height="415" alt="مركز مكعبات للتدخل المبكر">
+      <img class="only-dark" src="logo-mark-dark.webp" width="620" height="415" alt="" aria-hidden="true">
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#about" data-ar="عن التدخل المبكر" data-en="About">عن التدخل المبكر</a>
+      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+      <a href="#doctor" data-ar="الدكتور" data-en="The doctor">الدكتور</a>
+      <a href="#center" data-ar="المركز" data-en="The center">المركز</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="ico theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
+        <svg class="only-light"><use href="#i-moon"/></svg>
+        <svg class="only-dark"><use href="#i-sun"/></svg>
+      </button>
+      <button class="ico lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <a class="btn btn-wa hdr-wa" href="https://wa.me/201140139103" target="_blank" rel="noopener">
+        <svg><use href="#i-wa"/></svg><span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="القائمة" hidden>
+  <div class="menu-in">
+    <ol class="menu-list">
+      <li><a href="#top"><i>01</i><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a></li>
+      <li><a href="#about"><i>02</i><span data-ar="عن التدخل المبكر" data-en="About early intervention">عن التدخل المبكر</span></a></li>
+      <li><a href="#services"><i>03</i><span data-ar="الخدمات" data-en="Services">الخدمات</span></a></li>
+      <li><a href="#steps"><i>04</i><span data-ar="كيف نعمل" data-en="How it works">كيف نعمل</span></a></li>
+      <li><a href="#doctor"><i>05</i><span data-ar="الدكتور" data-en="The doctor">الدكتور</span></a></li>
+      <li><a href="#center"><i>06</i><span data-ar="داخل المركز" data-en="Inside the center">داخل المركز</span></a></li>
+      <li><a href="#faq"><i>07</i><span data-ar="أسئلة متكررة" data-en="Questions">أسئلة متكررة</span></a></li>
+      <li><a href="#contact"><i>08</i><span data-ar="تواصل معنا" data-en="Contact us">تواصل معنا</span></a></li>
+    </ol>
+    <div class="menu-foot">
+      <a class="btn btn-wa" href="https://wa.me/201140139103" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-ar="تواصل على واتساب" data-en="Message on WhatsApp">تواصل على واتساب</span></a>
+      <div class="menu-phones">
+        <a href="tel:+201140139103" dir="ltr">01140139103</a>
+        <a href="tel:+201097682755" dir="ltr">01097682755</a>
+      </div>
+      <div class="menu-social">
+        <a href="https://www.facebook.com/share/1ACs14TeeY/" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><span data-ar="صفحة المركز" data-en="Center page">صفحة المركز</span></a>
+        <a href="https://www.facebook.com/share/1AFspeQrXf/" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><span data-ar="صفحة الدكتور" data-en="Doctor's page">صفحة الدكتور</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<main id="main">
+
+<section class="hero">
+  <div class="hero-deco" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span>
+    <div class="grid-lines"></div>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="chip reveal">
+        <svg><use href="#i-cube"/></svg>
+        <span data-ar="مركز متخصص في المعادي" data-en="A specialised centre in Maadi">مركز متخصص في المعادي</span>
+      </span>
+
+      <h1 class="hero-title">
+        <span class="line reveal" data-d="1" data-ar="نبني مهارات طفلك" data-en="Building your child's skills">نبني مهارات طفلك</span>
+        <span class="line line-2 reveal" data-d="2">
+          <em class="hl hl-1"><span data-ar="مكعب" data-en="cube">مكعب</span></em>
+          <span class="mid" data-ar="فوق" data-en="by">فوق</span>
+          <em class="hl hl-2"><span data-ar="مكعب" data-en="cube">مكعب</span></em>
+        </span>
+      </h1>
+
+      <p class="lead reveal" data-d="3" data-ar="تقييم نفسي وتربوي، وتشخيص دقيق لصعوبات التعلم، وبرامج تدخل مبكر، ولغة وتواصل، وعلاج وظيفي وتعديل سلوك وتكامل حسي، في مكان واحد، مع د. أمل صابر عبد الحكيم." data-en="Psycho-educational assessment, precise diagnosis of learning difficulties, early intervention programs, language and communication, occupational therapy, behaviour modification and sensory integration, all in one place, with Dr. Amal Saber Abdel Hakim.">تقييم نفسي وتربوي، وتشخيص دقيق لصعوبات التعلم، وبرامج تدخل مبكر، ولغة وتواصل، وعلاج وظيفي وتعديل سلوك وتكامل حسي، في مكان واحد، مع د. أمل صابر عبد الحكيم.</p>
+
+      <div class="hero-cta reveal" data-d="4">
+        <a class="btn btn-primary" href="https://wa.me/201140139103" target="_blank" rel="noopener">
+          <svg><use href="#i-wa"/></svg>
+          <span data-ar="تواصل على واتساب" data-en="Message on WhatsApp">تواصل على واتساب</span>
+        </a>
+        <a class="btn btn-solid" href="#services">
+          <span data-ar="الخدمات" data-en="Services">الخدمات</span>
+          <svg><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#doctor">
+          <span data-ar="الدكتور" data-en="The doctor">الدكتور</span>
+        </a>
+      </div>
+
+      <ul class="hero-facts reveal" data-d="5">
+        <li>
+          <svg><use href="#i-pin"/></svg>
+          <span data-ar="٢ شارع دار المناسبات، خلف المحكمة الدستورية العليا، المعادي" data-en="2 Dar El-Monasabat St., behind the Supreme Constitutional Court, Maadi">٢ شارع دار المناسبات، خلف المحكمة الدستورية العليا، المعادي</span>
+        </li>
+        <li>
+          <svg><use href="#i-phone"/></svg>
+          <span class="phones"><a href="tel:+201140139103" dir="ltr">01140139103</a><b>·</b><a href="tel:+201097682755" dir="ltr">01097682755</a></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-art reveal" data-d="2">
+      <div class="cube-halo" aria-hidden="true"></div>
+      <div class="cube-stage" id="cubeStage">
+        <div class="cube" id="cube">
+          <div class="face face-front">
+            <img src="activity.jpg" alt="لقاء مع أولياء الأمور داخل المركز" width="715" height="536" loading="eager">
+            <span class="face-cap" data-ar="لقاء مع أولياء الأمور" data-en="A meeting with parents">لقاء مع أولياء الأمور</span>
+          </div>
+          <div class="face face-back">
+            <img src="session.jpg" alt="جلسة داخل المركز" width="715" height="950" loading="eager">
+            <span class="face-cap" data-ar="جلسة داخل المركز" data-en="A session inside the center">جلسة داخل المركز</span>
+          </div>
+          <div class="face face-right">
+            <img src="doctor.jpg" alt="د. أمل صابر عبد الحكيم" width="860" height="1000" loading="eager">
+            <span class="face-cap" data-ar="د. أمل صابر" data-en="Dr. Amal Saber">د. أمل صابر</span>
+          </div>
+          <div class="face face-left face-brand">
+            <img src="logo-mark.webp" alt="" aria-hidden="true">
+            <span class="face-cap" data-ar="مكعبات للتدخل المبكر" data-en="Mokaabat for early intervention">مكعبات للتدخل المبكر</span>
+          </div>
+          <div class="face face-top">
+            <img src="activity.jpg" alt="" aria-hidden="true">
+            <span class="face-cap" data-ar="من أنشطة المركز" data-en="From the center's activities">من أنشطة المركز</span>
+          </div>
+          <div class="face face-bottom face-brand">
+            <span class="face-line" data-ar="كل طفل يستطيع أن يتعلم بطريقته" data-en="Every child can learn in their own way">كل طفل يستطيع أن يتعلم بطريقته</span>
+          </div>
+        </div>
+      </div>
+      <p class="cube-hint" data-ar="اسحب المكعب" data-en="Drag the cube">اسحب المكعب</p>
+      <div class="float-blocks" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#about" aria-label="انزل للأسفل"><span></span></a>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track" id="stripTrack">
+    <span data-ar="التقييم النفسي والتربوي" data-en="Psycho-educational assessment">التقييم النفسي والتربوي</span><i>◆</i>
+    <span data-ar="التشخيص الدقيق لصعوبات التعلم" data-en="Precise diagnosis of learning difficulties">التشخيص الدقيق لصعوبات التعلم</span><i>◆</i>
+    <span data-ar="برامج التدخل المبكر" data-en="Early intervention programs">برامج التدخل المبكر</span><i>◆</i>
+    <span data-ar="تنمية المهارات الأكاديمية" data-en="Academic skills development">تنمية المهارات الأكاديمية</span><i>◆</i>
+    <span data-ar="اللغة والتواصل" data-en="Language and communication">اللغة والتواصل</span><i>◆</i>
+    <span data-ar="العلاج الوظيفي" data-en="Occupational therapy">العلاج الوظيفي</span><i>◆</i>
+    <span data-ar="تعديل السلوك" data-en="Behaviour modification">تعديل السلوك</span><i>◆</i>
+    <span data-ar="التكامل الحسي وتكامل المنعكسات العصبية الأولية" data-en="Sensory and primitive reflex integration">التكامل الحسي وتكامل المنعكسات العصبية الأولية</span><i>◆</i>
+    <span data-ar="تدريب وتنمية المهارات الاجتماعية والحياتية" data-en="Social and life skills training">تدريب وتنمية المهارات الاجتماعية والحياتية</span><i>◆</i>
+    <span data-ar="التوجيه الأسري والاستشارات" data-en="Family guidance and consultation">التوجيه الأسري والاستشارات</span><i>◆</i>
+  </div>
+</div>
+<section class="about" id="about">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow reveal"><i></i><span data-ar="عن التدخل المبكر" data-en="About early intervention">عن التدخل المبكر</span></span>
+      <h2 class="sec-title reveal" data-d="1" data-ar="الفهم أولاً، ثم التدريب" data-en="Understanding first, then training">الفهم أولاً، ثم التدريب</h2>
+      <p class="sec-lead reveal" data-d="2" data-ar="التدخل المبكر ليس برنامجاً واحداً يصلح للجميع. هو فهم دقيق لجوانب نمو الطفل، ثم خطة تُبنى على ما يحتاجه هو تحديداً." data-en="Early intervention is not one programme that suits everyone. It is a precise reading of how a child is developing, and then a plan built around what that child actually needs.">التدخل المبكر ليس برنامجاً واحداً يصلح للجميع. هو فهم دقيق لجوانب نمو الطفل، ثم خطة تُبنى على ما يحتاجه هو تحديداً.</p>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="reveal" data-ar="يبدأ التدخل المبكر بفهم جوانب النمو المختلفة عند الطفل: اللغة والتواصل، المهارات الحركية الدقيقة والكبيرة، الانتباه والتركيز، المهارات الاجتماعية، والاستقلال في المهارات اليومية. من هذه الصورة الكاملة يتحدد أين يقع التحدي، وأي مهارة يجب أن تُبنى أولاً." data-en="Early intervention begins by reading the different sides of a child's development: language and communication, fine and gross motor skills, attention and focus, social skills, and independence in daily tasks. That full picture shows where the difficulty actually sits, and which skill has to be built first.">يبدأ التدخل المبكر بفهم جوانب النمو المختلفة عند الطفل: اللغة والتواصل، المهارات الحركية الدقيقة والكبيرة، الانتباه والتركيز، المهارات الاجتماعية، والاستقلال في المهارات اليومية. من هذه الصورة الكاملة يتحدد أين يقع التحدي، وأي مهارة يجب أن تُبنى أولاً.</p>
+        <p class="reveal" data-d="1" data-ar="ثم تُبنى الخطة على خطوات صغيرة متتابعة: كل مهارة تُبنى على التي قبلها، وكل نجاح صغير يفتح الباب للذي بعده. هذا هو معنى «مكعب فوق مكعب»: لا قفزات، بل بناء ثابت يتراكم." data-en="The plan is then built from small, connected steps: each skill rests on the one before it, and each small success opens the door to the next. That is what “cube upon cube” means here: no leaps, just steady work that accumulates.">ثم تُبنى الخطة على خطوات صغيرة متتابعة: كل مهارة تُبنى على التي قبلها، وكل نجاح صغير يفتح الباب للذي بعده. هذا هو معنى «مكعب فوق مكعب»: لا قفزات، بل بناء ثابت يتراكم.</p>
+        <p class="reveal" data-d="2" data-ar="والأسرة ليست طرفاً خارجياً في هذا الطريق. ما يحدث بين الجلسات لا يقل أهمية عمّا يحدث داخلها، لذلك التوجيه الأسري جزء من الخطة، لا إضافة عليها." data-en="The family is not an outside party in this work. What happens between sessions matters as much as what happens inside them, which is why family guidance is part of the plan, not an addition to it.">والأسرة ليست طرفاً خارجياً في هذا الطريق. ما يحدث بين الجلسات لا يقل أهمية عمّا يحدث داخلها، لذلك التوجيه الأسري جزء من الخطة، لا إضافة عليها.</p>
+
+        <blockquote class="pull reveal" data-d="3">
+          <svg><use href="#i-cube"/></svg>
+          <p data-ar="ليست نهاية الطريق.. بل بداية لفهم طفلك." data-en="Not the end of the road, the beginning of understanding your child.">ليست نهاية الطريق.. بل بداية لفهم طفلك.</p>
+        </blockquote>
+      </div>
+
+      <ul class="principles">
+        <li class="reveal" data-d="1">
+          <span class="p-ico"><svg><use href="#i-eye"/></svg></span>
+          <h3 data-ar="الفهم قبل التدريب" data-en="Understand before you train">الفهم قبل التدريب</h3>
+          <p data-ar="لا نبدأ ببرنامج قبل أن نعرف سبب التحدي، لا اسمه فقط." data-en="No programme starts before we know why the difficulty exists, not just what it is called.">لا نبدأ ببرنامج قبل أن نعرف سبب التحدي، لا اسمه فقط.</p>
+        </li>
+        <li class="reveal" data-d="2">
+          <span class="p-ico"><svg><use href="#i-user"/></svg></span>
+          <h3 data-ar="خطة لكل طفل" data-en="A plan for each child">خطة لكل طفل</h3>
+          <p data-ar="ما يناسب طفلاً قد لا يناسب غيره؛ الخطة تُبنى على نتيجة التقييم." data-en="What suits one child may not suit another; the plan follows the assessment.">ما يناسب طفلاً قد لا يناسب غيره؛ الخطة تُبنى على نتيجة التقييم.</p>
+        </li>
+        <li class="reveal" data-d="3">
+          <span class="p-ico"><svg><use href="#i-steps"/></svg></span>
+          <h3 data-ar="خطوات صغيرة متتابعة" data-en="Small connected steps">خطوات صغيرة متتابعة</h3>
+          <p data-ar="مهارة واحدة في كل مرة، تُبنى على ما سبقها حتى تثبت." data-en="One skill at a time, built on the one before it until it holds.">مهارة واحدة في كل مرة، تُبنى على ما سبقها حتى تثبت.</p>
+        </li>
+        <li class="reveal" data-d="4">
+          <span class="p-ico"><svg><use href="#i-home"/></svg></span>
+          <h3 data-ar="الأسرة شريك" data-en="The family is a partner">الأسرة شريك</h3>
+          <p data-ar="نقل المهارة إلى البيت هو ما يجعلها تدوم بعد الجلسة." data-en="Carrying the skill into the home is what makes it last after the session.">نقل المهارة إلى البيت هو ما يجعلها تدوم بعد الجلسة.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4.5 20.5c.6-3.9 3.8-6 7.5-6s6.9 2.1 7.5 6"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 19h5v-5h5V9h5V4h3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z"/></symbol>
+  <symbol id="i-s-brain" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 5.2a3 3 0 0 0-5.6-1.5A2.8 2.8 0 0 0 4 6.5a3 3 0 0 0-.7 5.2A3 3 0 0 0 4.6 17a3 3 0 0 0 3.9 2.6A2.7 2.7 0 0 0 12 19V5.2Zm0 0a3 3 0 0 1 5.6-1.5A2.8 2.8 0 0 1 20 6.5a3 3 0 0 1 .7 5.2A3 3 0 0 1 19.4 17a3 3 0 0 1-3.9 2.6A2.7 2.7 0 0 1 12 19"/></symbol>
+  <symbol id="i-s-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m16 16 4.5 4.5"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8.5 11.5h5M11 9v5"/></symbol>
+  <symbol id="i-s-blocks" viewBox="0 0 24 24"><rect x="3" y="13" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="8" y="3" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-s-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5.5c2.8-1.1 5.3-1 8 .8 2.7-1.8 5.2-1.9 8-.8v13c-2.8-1.1-5.3-1-8 .8-2.7-1.8-5.2-1.9-8-.8v-13Z"/><path stroke="currentColor" stroke-width="1.5" d="M12 6.3v13"/></symbol>
+  <symbol id="i-s-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3.5V14.5H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z" transform="translate(1.5 .5)"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M17 10.5h2.5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H19v2.5l-3-2.5" transform="translate(-1 -1)"/></symbol>
+  <symbol id="i-s-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-.5V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-3a1.6 1.6 0 0 1 3 0"/></symbol>
+  <symbol id="i-s-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.1" fill="currentColor"/><circle cx="15" cy="10" r="1.1" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8.2 14.2a4.4 4.4 0 0 0 7.6 0"/></symbol>
+  <symbol id="i-s-sense" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-s-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M3 20c.5-3.4 3-5.3 6-5.3s5.5 1.9 6 5.3"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M16 6.2a3 3 0 0 1 0 5.6M17.5 14.9c2.1.5 3.4 2.2 3.8 4.6"/></symbol>
+  <symbol id="i-s-family" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3.5 11 12 4.5 20.5 11"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6 11v8.5h12V11"/><circle cx="12" cy="13" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M9.4 19c.3-1.6 1.3-2.5 2.6-2.5s2.3.9 2.6 2.5"/></symbol>
+</svg>
+<section class="services" id="services">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow reveal"><i></i><span data-ar="خدماتنا" data-en="Our services">خدماتنا</span></span>
+      <h2 class="sec-title reveal" data-d="1" data-ar="عشر خدمات، خطة واحدة" data-en="Ten services, one plan">عشر خدمات، خطة واحدة</h2>
+      <p class="sec-lead reveal" data-d="2" data-ar="الخدمات مترابطة: التقييم يحدد نقطة البداية، والتدخل يبني عليها، والتوجيه الأسري ينقلها إلى البيت. اضغط على أي خدمة لتعرف ما تتضمنه." data-en="The services connect: assessment sets the starting point, intervention builds on it, and family guidance carries it home. Open any service to see what it involves.">الخدمات مترابطة: التقييم يحدد نقطة البداية، والتدخل يبني عليها، والتوجيه الأسري ينقلها إلى البيت. اضغط على أي خدمة لتعرف ما تتضمنه.</p>
+    </header>
+
+    <div class="svc-grid">
+
+      <article class="svc reveal" data-d="1">
+        <span class="svc-n">01</span>
+        <span class="svc-ico"><svg><use href="#i-s-brain"/></svg></span>
+        <h3 data-ar="التقييم النفسي والتربوي" data-en="Psycho-educational assessment">التقييم النفسي والتربوي</h3>
+        <p data-ar="قياس القدرات والاحتياجات وتحديد نقطة البداية قبل أي خطة." data-en="Measuring abilities and needs, and setting the starting point before any plan.">قياس القدرات والاحتياجات وتحديد نقطة البداية قبل أي خطة.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="التقييم أول خطوة، وفيه ننظر إلى الطفل ككل: القدرات المعرفية، اللغة، الانتباه، المهارات الحركية، والجانب الاجتماعي والانفعالي. النتيجة ليست درجة تُقارن بها الطفل بغيره، بل صورة توضح أين يقف الآن وما الذي يحتاجه بعد ذلك." data-en="Assessment is the first step, and it looks at the whole child: cognitive ability, language, attention, motor skills, and the social and emotional side. The result is not a score to compare a child with others, but a picture of where they stand now and what they need next.">التقييم أول خطوة، وفيه ننظر إلى الطفل ككل: القدرات المعرفية، اللغة، الانتباه، المهارات الحركية، والجانب الاجتماعي والانفعالي. النتيجة ليست درجة تُقارن بها الطفل بغيره، بل صورة توضح أين يقف الآن وما الذي يحتاجه بعد ذلك.</p>
+            <ul>
+              <li data-ar="ملف واضح لمستوى الطفل في كل مجال" data-en="A clear picture of the child's level in each area">ملف واضح لمستوى الطفل في كل مجال</li>
+              <li data-ar="تحديد أولويات التدخل" data-en="Intervention priorities set in order">تحديد أولويات التدخل</li>
+              <li data-ar="أساس تُقاس عليه الخطة لاحقاً" data-en="A baseline the plan is measured against later">أساس تُقاس عليه الخطة لاحقاً</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="svc reveal" data-d="2">
+        <span class="svc-n">02</span>
+        <span class="svc-ico"><svg><use href="#i-s-search"/></svg></span>
+        <h3 data-ar="التشخيص الدقيق لصعوبات التعلم" data-en="Precise diagnosis of learning difficulties">التشخيص الدقيق لصعوبات التعلم</h3>
+        <p data-ar="تحديد نوع الصعوبة وسببها، لا وصفها فقط." data-en="Finding the kind of difficulty and its cause, not only describing it.">تحديد نوع الصعوبة وسببها، لا وصفها فقط.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="كثير من الأطفال يُوصفون بأنهم «ضعاف في الدراسة» بينما المشكلة أضيق وأوضح: صعوبة في القراءة، أو في الكتابة، أو في الحساب، أو في تنظيم المعلومة. التشخيص الدقيق يفرّق بين هذه الاحتمالات، وبينها وبين مشكلات الانتباه أو التأخر الدراسي العادي." data-en="Many children are described as “weak at school” when the difficulty is narrower and clearer: reading, writing, arithmetic, or organising information. A precise diagnosis separates these possibilities, and separates them from attention difficulties or ordinary slow progress.">كثير من الأطفال يُوصفون بأنهم «ضعاف في الدراسة» بينما المشكلة أضيق وأوضح: صعوبة في القراءة، أو في الكتابة، أو في الحساب، أو في تنظيم المعلومة. التشخيص الدقيق يفرّق بين هذه الاحتمالات، وبينها وبين مشكلات الانتباه أو التأخر الدراسي العادي.</p>
+            <ul>
+              <li data-ar="تفريق الصعوبة عن أسبابها الأخرى" data-en="Separating the difficulty from other causes">تفريق الصعوبة عن أسبابها الأخرى</li>
+              <li data-ar="تحديد المجال المتأثر تحديداً" data-en="Identifying exactly which area is affected">تحديد المجال المتأثر تحديداً</li>
+              <li data-ar="توجيه التدخل إلى نقطته الصحيحة" data-en="Pointing intervention at the right place">توجيه التدخل إلى نقطته الصحيحة</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="svc reveal" data-d="3">
+        <span class="svc-n">03</span>
+        <span class="svc-ico"><svg><use href="#i-s-blocks"/></svg></span>
+        <h3 data-ar="برامج التدخل المبكر" data-en="Early intervention programs">برامج التدخل المبكر</h3>
+        <p data-ar="بناء المهارات الأساسية في السنوات الأولى، قبل أن تتراكم الفجوات." data-en="Building foundational skills in the early years, before gaps accumulate.">بناء المهارات الأساسية في السنوات الأولى، قبل أن تتراكم الفجوات.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="كلما بدأ الدعم أبكر، كانت مرونة النمو أوسع. برامج التدخل المبكر تعمل على المهارات التي تُبنى عليها بقية المهارات: التواصل، اللعب، الانتباه المشترك، التقليد، والاستقلال الأول." data-en="The earlier support starts, the more room a child's development has to move. Early intervention works on the skills everything else is built on: communication, play, joint attention, imitation, and the first steps toward independence.">كلما بدأ الدعم أبكر، كانت مرونة النمو أوسع. برامج التدخل المبكر تعمل على المهارات التي تُبنى عليها بقية المهارات: التواصل، اللعب، الانتباه المشترك، التقليد، والاستقلال الأول.</p>
+            <ul>
+              <li data-ar="أنشطة قريبة من طبيعة اللعب" data-en="Activities close to the nature of play">أنشطة قريبة من طبيعة اللعب</li>
+              <li data-ar="أهداف صغيرة قابلة للمتابعة" data-en="Small goals that can be followed up">أهداف صغيرة قابلة للمتابعة</li>
+              <li data-ar="تكرار منظم بين الجلسات" data-en="Steady repetition between sessions">تكرار منظم بين الجلسات</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="svc reveal" data-d="4">
+        <span class="svc-n">04</span>
+        <span class="svc-ico"><svg><use href="#i-s-book"/></svg></span>
+        <h3 data-ar="تنمية المهارات الأكاديمية" data-en="Academic skills development">تنمية المهارات الأكاديمية</h3>
+        <p data-ar="قراءة وكتابة وحساب بمستوى الطفل وطريقته، لا بالحفظ." data-en="Reading, writing and maths at the child's level and in their own way, not by memorising.">قراءة وكتابة وحساب بمستوى الطفل وطريقته، لا بالحفظ.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="الهدف ليس إنهاء منهج، بل أن يفهم الطفل. لذلك تُبنى المهارة الأكاديمية من أساسها: الوعي الصوتي، ثم التعرف على الحروف، ثم تكوين الكلمة، ثم القراءة والفهم، والحساب من المحسوس إلى المجرد." data-en="The aim is not to finish a syllabus, but for the child to understand. So the academic skill is built from its base: sound awareness, then letter recognition, then building words, then reading and comprehension, and maths moving from the concrete to the abstract.">الهدف ليس إنهاء منهج، بل أن يفهم الطفل. لذلك تُبنى المهارة الأكاديمية من أساسها: الوعي الصوتي، ثم التعرف على الحروف، ثم تكوين الكلمة، ثم القراءة والفهم، والحساب من المحسوس إلى المجرد.</p>
+            <ul>
+              <li data-ar="بداية من مستوى الطفل الفعلي" data-en="Starting from the child's actual level">بداية من مستوى الطفل الفعلي</li>
+              <li data-ar="أكثر من أداة لنفس المهارة" data-en="More than one route to the same skill">أكثر من أداة لنفس المهارة</li>
+              <li data-ar="ربط المهارة بالحياة اليومية" data-en="Tying the skill to daily life">ربط المهارة بالحياة اليومية</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="svc reveal" data-d="5">
+        <span class="svc-n">05</span>
+        <span class="svc-ico"><svg><use href="#i-s-chat"/></svg></span>
+        <h3 data-ar="اللغة والتواصل" data-en="Language and communication">اللغة والتواصل</h3>
+        <p data-ar="من أول كلمة إلى الحوار: لغة استقبالية وتعبيرية وتأهيل تخاطبي." data-en="From a first word to conversation: understanding, expression and speech rehabilitation.">من أول كلمة إلى الحوار: لغة استقبالية وتعبيرية وتأهيل تخاطبي.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="نعمل على فهم اللغة أولاً، ثم التعبير عنها: المفردات، تركيب الجملة، الأسئلة، والسرد. وللتواصل غير اللفظي نصيب أيضاً: النظر، الإشارة، وتبادل الأدوار في الحديث." data-en="We work on understanding language first, then expressing it: vocabulary, sentence building, questions, and telling a story. Non-verbal communication has its share too: eye contact, pointing, and taking turns in conversation.">نعمل على فهم اللغة أولاً، ثم التعبير عنها: المفردات، تركيب الجملة، الأسئلة، والسرد. وللتواصل غير اللفظي نصيب أيضاً: النظر، الإشارة، وتبادل الأدوار في الحديث.</p>
+            <ul>
+              <li data-ar="تنمية الحصيلة اللغوية" data-en="Building vocabulary">تنمية الحصيلة اللغوية</li>
+              <li data-ar="بناء الجمل والتعبير عن الحاجة" data-en="Building sentences and expressing needs">بناء الجمل والتعبير عن الحاجة</li>
+              <li data-ar="تدريب على الحوار وتبادل الأدوار" data-en="Practice in dialogue and turn-taking">تدريب على الحوار وتبادل الأدوار</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+      <article class="svc reveal" data-d="6">
+        <span class="svc-n">06</span>
+        <span class="svc-ico"><svg><use href="#i-s-hand"/></svg></span>
+        <h3 data-ar="العلاج الوظيفي" data-en="Occupational therapy">العلاج الوظيفي</h3>
+        <p data-ar="المهارات الحركية الدقيقة ومهارات الحياة اليومية والاستقلال." data-en="Fine motor skills, daily living skills and independence.">المهارات الحركية الدقيقة ومهارات الحياة اليومية والاستقلال.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="العلاج الوظيفي يخدم الحياة اليومية: الإمساك بالقلم، استخدام المقص، الأزرار، الأكل، وترتيب الأشياء. ويشمل كذلك التآزر بين اليد والعين، والتحكم في وضع الجسم، وتنظيم الاستجابة الحسية أثناء أداء المهارة." data-en="Occupational therapy serves daily life: holding a pencil, using scissors, buttons, eating, and organising belongings. It also covers hand-eye coordination, control of body posture, and regulating sensory response while a skill is performed.">العلاج الوظيفي يخدم الحياة اليومية: الإمساك بالقلم، استخدام المقص، الأزرار، الأكل، وترتيب الأشياء. ويشمل كذلك التآزر بين اليد والعين، والتحكم في وضع الجسم، وتنظيم الاستجابة الحسية أثناء أداء المهارة.</p>
+            <ul>
+              <li data-ar="مهارات يدوية دقيقة" data-en="Fine hand skills">مهارات يدوية دقيقة</li>
+              <li data-ar="مهارات العناية الذاتية" data-en="Self-care skills">مهارات العناية الذاتية</li>
+              <li data-ar="تآزر حسي حركي" data-en="Sensory-motor coordination">تآزر حسي حركي</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="svc reveal" data-d="7">
+        <span class="svc-n">07</span>
+        <span class="svc-ico"><svg><use href="#i-s-smile"/></svg></span>
+        <h3 data-ar="تعديل السلوك" data-en="Behaviour modification">تعديل السلوك</h3>
+        <p data-ar="فهم وظيفة السلوك، ثم بناء بديل مناسب له." data-en="Understanding what a behaviour does for the child, then building a suitable alternative.">فهم وظيفة السلوك، ثم بناء بديل مناسب له.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="كل سلوك يقول شيئاً، حتى لو لم يكن الطفل قادراً على قوله بالكلام. نبدأ بفهم ما يحدث قبل السلوك وما يليه، ثم نعلّم الطفل بديلاً يحقق له الحاجة نفسها بطريقة مقبولة، ونعزز السلوك الجديد بثبات." data-en="Every behaviour says something, even when a child cannot say it in words. We start by understanding what happens before the behaviour and what follows it, then teach an alternative that meets the same need in an acceptable way, and reinforce the new behaviour consistently.">كل سلوك يقول شيئاً، حتى لو لم يكن الطفل قادراً على قوله بالكلام. نبدأ بفهم ما يحدث قبل السلوك وما يليه، ثم نعلّم الطفل بديلاً يحقق له الحاجة نفسها بطريقة مقبولة، ونعزز السلوك الجديد بثبات.</p>
+            <ul>
+              <li data-ar="تحليل ما قبل السلوك وما بعده" data-en="Looking at what comes before and after">تحليل ما قبل السلوك وما بعده</li>
+              <li data-ar="بدائل واضحة يمكن تعلمها" data-en="Clear alternatives that can be learned">بدائل واضحة يمكن تعلمها</li>
+              <li data-ar="اتساق بين المركز والبيت" data-en="Consistency between center and home">اتساق بين المركز والبيت</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="svc reveal" data-d="8">
+        <span class="svc-n">08</span>
+        <span class="svc-ico"><svg><use href="#i-s-sense"/></svg></span>
+        <h3 data-ar="التكامل الحسي وتكامل المنعكسات العصبية الأولية" data-en="Sensory integration and primitive reflex integration">التكامل الحسي وتكامل المنعكسات العصبية الأولية</h3>
+        <p data-ar="تنظيم الاستجابات الحسية والعمل على المنعكسات التي قد تعيق النمو." data-en="Regulating sensory responses and working on reflexes that may hold development back.">تنظيم الاستجابات الحسية والعمل على المنعكسات التي قد تعيق النمو.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="بعض الأطفال يستقبلون الصوت أو اللمس أو الحركة بشكل مختلف، فيؤثر ذلك على الانتباه والحركة والتعلّم. التكامل الحسي يعمل على تنظيم هذه الاستجابات تدريجياً، ويُضاف إليه العمل على المنعكسات العصبية الأولية عندما تبقى مؤثرة بعد سنها المتوقع." data-en="Some children take in sound, touch or movement differently, and that affects attention, movement and learning. Sensory integration works on regulating those responses gradually, and it is paired with work on primitive reflexes when they remain active past the age where they usually fade.">بعض الأطفال يستقبلون الصوت أو اللمس أو الحركة بشكل مختلف، فيؤثر ذلك على الانتباه والحركة والتعلّم. التكامل الحسي يعمل على تنظيم هذه الاستجابات تدريجياً، ويُضاف إليه العمل على المنعكسات العصبية الأولية عندما تبقى مؤثرة بعد سنها المتوقع.</p>
+            <ul>
+              <li data-ar="تنظيم الاستجابة للمثيرات" data-en="Regulating response to sensory input">تنظيم الاستجابة للمثيرات</li>
+              <li data-ar="تحسين التحكم في الحركة والوضع" data-en="Better control of movement and posture">تحسين التحكم في الحركة والوضع</li>
+              <li data-ar="دعم الانتباه والهدوء" data-en="Supporting attention and calm">دعم الانتباه والهدوء</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="svc reveal" data-d="9">
+        <span class="svc-n">09</span>
+        <span class="svc-ico"><svg><use href="#i-s-people"/></svg></span>
+        <h3 data-ar="تدريب وتنمية المهارات الاجتماعية والحياتية" data-en="Social and life skills training">تدريب وتنمية المهارات الاجتماعية والحياتية</h3>
+        <p data-ar="المشاركة والانتظار وحل المشكلات ومهارات العناية الذاتية." data-en="Joining in, waiting, solving problems and self-care.">المشاركة والانتظار وحل المشكلات ومهارات العناية الذاتية.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="المهارات الاجتماعية تُتعلَّم بالتجربة: كيف أبدأ حديثاً، كيف أنتظر دوري، كيف أعبّر عن الغضب بدون أذى، وكيف أطلب المساعدة. ومعها مهارات الحياة اليومية التي تصنع استقلال الطفل تدريجياً." data-en="Social skills are learned by doing: how to start a conversation, how to wait for a turn, how to show anger without harm, how to ask for help. Alongside them come the daily life skills that build a child's independence step by step.">المهارات الاجتماعية تُتعلَّم بالتجربة: كيف أبدأ حديثاً، كيف أنتظر دوري، كيف أعبّر عن الغضب بدون أذى، وكيف أطلب المساعدة. ومعها مهارات الحياة اليومية التي تصنع استقلال الطفل تدريجياً.</p>
+            <ul>
+              <li data-ar="بدء التواصل مع الآخرين" data-en="Starting contact with others">بدء التواصل مع الآخرين</li>
+              <li data-ar="الانتظار وتبادل الأدوار" data-en="Waiting and turn-taking">الانتظار وتبادل الأدوار</li>
+              <li data-ar="الاستقلال في المهارات اليومية" data-en="Independence in daily skills">الاستقلال في المهارات اليومية</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <article class="svc reveal" data-d="10">
+        <span class="svc-n">10</span>
+        <span class="svc-ico"><svg><use href="#i-s-family"/></svg></span>
+        <h3 data-ar="التوجيه الأسري والاستشارات" data-en="Family guidance and counselling">التوجيه الأسري والاستشارات</h3>
+        <p data-ar="خطوات عملية للأسرة، لأن ما بين الجلسات لا يقل أهمية." data-en="Practical steps for the family, because what happens between sessions matters as much.">خطوات عملية للأسرة، لأن ما بين الجلسات لا يقل أهمية.</p>
+        <details class="svc-more">
+          <summary><span data-ar="التفاصيل" data-en="Details">التفاصيل</span><svg><use href="#i-plus"/></svg></summary>
+          <div class="svc-body">
+            <p data-ar="الأسرة هي من يقضي مع الطفل معظم وقته، لذلك ننقل إليها ما يُعمل عليه في الجلسة بلغة عملية: كيف تُطلب المهارة، وكيف تُعزز، وكيف تُدار لحظات الصعوبة في البيت. والاستشارة مساحة لأسئلة الأسرة وقلقها أيضاً." data-en="The family spends most of the child's day with them, so what is worked on in the session is carried to them in practical language: how to ask for the skill, how to reinforce it, and how to handle the hard moments at home. Counselling is also a space for the family's questions and worry.">الأسرة هي من يقضي مع الطفل معظم وقته، لذلك ننقل إليها ما يُعمل عليه في الجلسة بلغة عملية: كيف تُطلب المهارة، وكيف تُعزز، وكيف تُدار لحظات الصعوبة في البيت. والاستشارة مساحة لأسئلة الأسرة وقلقها أيضاً.</p>
+            <ul>
+              <li data-ar="خطة متابعة منزلية واضحة" data-en="A clear follow-up plan at home">خطة متابعة منزلية واضحة</li>
+              <li data-ar="تدريب على لحظات الصعوبة" data-en="Practice for the difficult moments">تدريب على لحظات الصعوبة</li>
+              <li data-ar="مساحة للأسئلة والاستشارة" data-en="Room for questions and counselling">مساحة للأسئلة والاستشارة</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </div>
+</section>
+<section class="steps" id="steps">
+  <div class="wrap">
+    <header class="sec-head center">
+      <span class="eyebrow reveal"><i></i><span data-ar="كيف نعمل" data-en="How it works">كيف نعمل</span></span>
+      <h2 class="sec-title reveal" data-d="1" data-ar="أربع خطوات من أول سؤال" data-en="Four steps from your first question">أربع خطوات من أول سؤال</h2>
+    </header>
+
+    <ol class="step-grid">
+      <li class="step reveal" data-d="1">
+        <span class="step-n">01</span>
+        <h3 data-ar="تواصل واستفسار" data-en="Get in touch">تواصل واستفسار</h3>
+        <p data-ar="اتصل أو راسلنا على واتساب، واسأل عن أي شيء يخص طفلك. لا حاجة لتجهيز أي شيء قبل المكالمة." data-en="Call or message us on WhatsApp and ask anything about your child. Nothing needs preparing before that call.">اتصل أو راسلنا على واتساب، واسأل عن أي شيء يخص طفلك. لا حاجة لتجهيز أي شيء قبل المكالمة.</p>
+      </li>
+      <li class="step reveal" data-d="2">
+        <span class="step-n">02</span>
+        <h3 data-ar="تقييم وتشخيص" data-en="Assessment and diagnosis">تقييم وتشخيص</h3>
+        <p data-ar="تقييم نفسي وتربوي يحدد مستوى الطفل في كل مجال، ويفرّق بين الاحتمالات قبل تسمية التحدي." data-en="A psycho-educational assessment that sets the child's level in each area and separates possibilities before naming the difficulty.">تقييم نفسي وتربوي يحدد مستوى الطفل في كل مجال، ويفرّق بين الاحتمالات قبل تسمية التحدي.</p>
+      </li>
+      <li class="step reveal" data-d="3">
+        <span class="step-n">03</span>
+        <h3 data-ar="خطة فردية" data-en="An individual plan">خطة فردية</h3>
+        <p data-ar="أهداف واضحة تُبنى على نتيجة التقييم، بأولويات متفق عليها مع الأسرة، لا أهداف عامة لكل الأطفال." data-en="Clear goals built on the assessment, with priorities agreed with the family, not one generic set of goals for every child.">أهداف واضحة تُبنى على نتيجة التقييم، بأولويات متفق عليها مع الأسرة، لا أهداف عامة لكل الأطفال.</p>
+      </li>
+      <li class="step reveal" data-d="4">
+        <span class="step-n">04</span>
+        <h3 data-ar="جلسات ومتابعة" data-en="Sessions and follow-up">جلسات ومتابعة</h3>
+        <p data-ar="تنفيذ الأهداف خطوة بخطوة، ومراجعة ما تحقق، ونقل المهارة إلى البيت بالتوجيه الأسري." data-en="Working through the goals step by step, reviewing what has been achieved, and carrying the skill home through family guidance.">تنفيذ الأهداف خطوة بخطوة، ومراجعة ما تحقق، ونقل المهارة إلى البيت بالتوجيه الأسري.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="doctor" id="doctor">
+  <div class="wrap doctor-grid">
+    <div class="doctor-art reveal">
+      <div class="doctor-frame">
+        <img src="doctor.jpg" alt="د. أمل صابر عبد الحكيم، استشاري تربية خاصة" width="860" height="1000" loading="lazy">
+        <span class="doctor-badge">
+          <b data-ar="د. أمل صابر" data-en="Dr. Amal Saber">د. أمل صابر</b>
+          <i data-ar="استشاري تربية خاصة" data-en="Special education consultant">استشاري تربية خاصة</i>
+        </span>
+      </div>
+      <div class="doctor-deco" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="doctor-copy">
+      <span class="eyebrow reveal"><i></i><span data-ar="الدكتور" data-en="The doctor">الدكتور</span></span>
+      <h2 class="doctor-name reveal" data-d="1" data-ar="د. أمل صابر عبد الحكيم" data-en="Dr. Amal Saber Abdel Hakim">د. أمل صابر عبد الحكيم</h2>
+      <p class="doctor-role reveal" data-d="2" data-ar="استشاري تربية خاصة، دكتوراه في التربية الخاصة" data-en="Special education consultant, PhD in special education">استشاري تربية خاصة، دكتوراه في التربية الخاصة</p>
+
+      <p class="doctor-lead reveal" data-d="3" data-ar="تقود خطة التدخل في المركز: من التقييم النفسي والتربوي والتشخيص الدقيق لصعوبات التعلم، إلى برامج التدخل والتأهيل التخاطبي وتأهيل التوحد، وصولاً إلى التوجيه الأسري." data-en="She leads the intervention plan at the center: from psycho-educational assessment and precise diagnosis of learning difficulties, to intervention programmes, speech rehabilitation and autism rehabilitation, through to family guidance.">تقود خطة التدخل في المركز: من التقييم النفسي والتربوي والتشخيص الدقيق لصعوبات التعلم، إلى برامج التدخل والتأهيل التخاطبي وتأهيل التوحد، وصولاً إلى التوجيه الأسري.</p>
+
+      <ul class="creds reveal" data-d="4">
+        <li><svg><use href="#i-check"/></svg><span data-ar="دكتوراه في التربية الخاصة" data-en="PhD in special education">دكتوراه في التربية الخاصة</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-ar="استشاري صعوبات التعلم" data-en="Learning difficulties consultant">استشاري صعوبات التعلم</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-ar="التأهيل التخاطبي" data-en="Speech and language rehabilitation">التأهيل التخاطبي</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-ar="تأهيل التوحد" data-en="Autism rehabilitation">تأهيل التوحد</span></li>
+      </ul>
+
+      <blockquote class="doctor-quote reveal" data-d="5">
+        <span class="q-mark" aria-hidden="true">”</span>
+        <p data-ar="كل طفل يستطيع أن يتعلم بطريقته." data-en="Every child can learn in their own way.">كل طفل يستطيع أن يتعلم بطريقته.</p>
+      </blockquote>
+
+      <div class="doctor-cta reveal" data-d="6">
+        <a class="btn btn-primary" href="https://wa.me/201140139103" target="_blank" rel="noopener">
+          <svg><use href="#i-wa"/></svg>
+          <span data-ar="احجز استشارة" data-en="Book a consultation">احجز استشارة</span>
+        </a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/share/1AFspeQrXf/" target="_blank" rel="noopener">
+          <svg><use href="#i-fb"/></svg>
+          <span data-ar="صفحة الدكتور على فيسبوك" data-en="The doctor's Facebook page">صفحة الدكتور على فيسبوك</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="center" id="center">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow reveal"><i></i><span data-ar="داخل المركز" data-en="Inside the center">داخل المركز</span></span>
+      <h2 class="sec-title reveal" data-d="1" data-ar="مكان يتعلّم فيه الطفل بالأمان" data-en="A place where a child can learn safely">مكان يتعلّم فيه الطفل بالأمان</h2>
+      <p class="sec-lead reveal" data-d="2" data-ar="صور من أنشطة المركز ولقاءاته وجلساته." data-en="Photos from the center's activities, gatherings and sessions.">صور من أنشطة المركز ولقاءاته وجلساته.</p>
+    </header>
+
+    <div class="gallery">
+      <figure class="g-wide reveal">
+        <img src="activity.jpg" alt="لقاء مع أولياء الأمور داخل المركز" width="715" height="536" loading="lazy">
+        <figcaption data-ar="لقاء مع أولياء الأمور" data-en="A meeting with parents">لقاء مع أولياء الأمور</figcaption>
+      </figure>
+      <figure class="g-tall reveal" data-d="1">
+        <img src="session.jpg" alt="جلسة داخل المركز" width="715" height="950" loading="lazy">
+        <figcaption data-ar="جلسة داخل المركز" data-en="A session inside the center">جلسة داخل المركز</figcaption>
+      </figure>
+      <div class="g-note reveal" data-d="2">
+        <svg><use href="#i-cube"/></svg>
+        <p data-ar="بيئة منظمة ومحفزة، وأدوات تناسب كل هدف." data-en="An organised, motivating space with tools that fit each goal.">بيئة منظمة ومحفزة، وأدوات تناسب كل هدف.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-wrap">
+    <header class="sec-head">
+      <span class="eyebrow reveal"><i></i><span data-ar="أسئلة متكررة" data-en="Questions">أسئلة متكررة</span></span>
+      <h2 class="sec-title reveal" data-d="1" data-ar="أسئلة تصلنا كثيراً" data-en="Questions we hear often">أسئلة تصلنا كثيراً</h2>
+    </header>
+
+    <div class="faq-list">
+      <details class="qa reveal" data-d="1">
+        <summary><span data-ar="ما هو التدخل المبكر؟" data-en="What is early intervention?">ما هو التدخل المبكر؟</span><i><svg><use href="#i-plus"/></svg></i></summary>
+        <p data-ar="هو دعم يبدأ في السنوات الأولى من عمر الطفل، عندما يكون النمو أكثر قابلية للتغيير. يعمل على المهارات الأساسية: التواصل، الحركة، الانتباه، المهارات الاجتماعية، قبل أن تتحول الفجوة الصغيرة إلى صعوبة أكبر." data-en="It is support that begins in a child's earliest years, when development is most open to change. It works on foundational skills: communication, movement, attention, social skills, before a small gap becomes a larger difficulty.">هو دعم يبدأ في السنوات الأولى من عمر الطفل، عندما يكون النمو أكثر قابلية للتغيير. يعمل على المهارات الأساسية: التواصل، الحركة، الانتباه، المهارات الاجتماعية، قبل أن تتحول الفجوة الصغيرة إلى صعوبة أكبر.</p>
+      </details>
+
+      <details class="qa reveal" data-d="2">
+        <summary><span data-ar="كيف أعرف أن طفلي يحتاج تقييماً؟" data-en="How do I know if my child needs an assessment?">كيف أعرف أن طفلي يحتاج تقييماً؟</span><i><svg><use href="#i-plus"/></svg></i></summary>
+        <p data-ar="علامات تستحق السؤال: تأخر في الكلام أو في فهمه، قلة التواصل البصري، صعوبة في اللعب مع الآخرين، أو تأخر حركي واضح، أو صعوبة مستمرة في القراءة والكتابة رغم المحاولات. هذه العلامات ليست تشخيصاً، لكنها سبب كافٍ لاستشارة متخصص." data-en="Signs worth asking about: delayed speech or difficulty understanding it, little eye contact, trouble playing with others, a clear motor delay, or continuing difficulty with reading and writing despite trying. These signs are not a diagnosis, but they are reason enough to consult a specialist.">علامات تستحق السؤال: تأخر في الكلام أو في فهمه، قلة التواصل البصري، صعوبة في اللعب مع الآخرين، أو تأخر حركي واضح، أو صعوبة مستمرة في القراءة والكتابة رغم المحاولات. هذه العلامات ليست تشخيصاً، لكنها سبب كافٍ لاستشارة متخصص.</p>
+      </details>
+
+      <details class="qa reveal" data-d="3">
+        <summary><span data-ar="هل التقييم ضروري قبل الجلسات؟" data-en="Is the assessment necessary before sessions?">هل التقييم ضروري قبل الجلسات؟</span><i><svg><use href="#i-plus"/></svg></i></summary>
+        <p data-ar="نعم، لأن الخطة التي تُبنى على تخمين تصل غالباً إلى هدف خاطئ. التقييم هو ما يحدد أين يبدأ التدخل، وأي مهارة تُقدَّم أولاً، وكيف نقيس التقدم بعد ذلك." data-en="Yes, because a plan built on guesswork usually aims at the wrong target. The assessment is what sets where intervention starts, which skill comes first, and how progress is measured afterwards.">نعم، لأن الخطة التي تُبنى على تخمين تصل غالباً إلى هدف خاطئ. التقييم هو ما يحدد أين يبدأ التدخل، وأي مهارة تُقدَّم أولاً، وكيف نقيس التقدم بعد ذلك.</p>
+      </details>
+
+      <details class="qa reveal" data-d="4">
+        <summary><span data-ar="هل للأسرة دور داخل الخطة؟" data-en="Does the family have a role in the plan?">هل للأسرة دور داخل الخطة؟</span><i><svg><use href="#i-plus"/></svg></i></summary>
+        <p data-ar="دور أساسي. الطفل يقضي معظم وقته مع أسرته، لذلك التوجيه الأسري جزء من الخطة: كيف تُطلب المهارة في البيت، وكيف تُعزز، وكيف تُدار لحظات الصعوبة." data-en="A central one. A child spends most of their time with their family, so family guidance is part of the plan: how to ask for the skill at home, how to reinforce it, and how to handle the hard moments.">دور أساسي. الطفل يقضي معظم وقته مع أسرته، لذلك التوجيه الأسري جزء من الخطة: كيف تُطلب المهارة في البيت، وكيف تُعزز، وكيف تُدار لحظات الصعوبة.</p>
+      </details>
+
+      <details class="qa reveal" data-d="5">
+        <summary><span data-ar="كيف أحجز أو أستفسر؟" data-en="How do I book or ask a question?">كيف أحجز أو أستفسر؟</span><i><svg><use href="#i-plus"/></svg></i></summary>
+        <p data-ar="بالاتصال على أرقام المركز أو بمراسلتنا على واتساب. اذكر عمر الطفل وسبب الاستفسار، وسنساعدك في تحديد الخطوة المناسبة." data-en="Call the center's numbers or message us on WhatsApp. Mention the child's age and what you are asking about, and we will help you work out the right next step.">بالاتصال على أرقام المركز أو بمراسلتنا على واتساب. اذكر عمر الطفل وسبب الاستفسار، وسنساعدك في تحديد الخطوة المناسبة.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-copy">
+        <span class="eyebrow"><i></i><span data-ar="تواصل" data-en="Contact">تواصل</span></span>
+        <h2 data-ar="لنتحدث عن طفلك" data-en="Let's talk about your child">لنتحدث عن طفلك</h2>
+        <p data-ar="للاستفسار والحجز، اتصل بنا أو راسلنا على واتساب، ويمكنك زيارتنا في المركز بالمعادي." data-en="For questions and booking, call us or message us on WhatsApp, and you are welcome to visit us at the center in Maadi.">للاستفسار والحجز، اتصل بنا أو راسلنا على واتساب، ويمكنك زيارتنا في المركز بالمعادي.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://wa.me/201140139103" target="_blank" rel="noopener">
+            <svg><use href="#i-wa"/></svg>
+            <span data-ar="تواصل على واتساب" data-en="Message on WhatsApp">تواصل على واتساب</span>
+          </a>
+          <a class="btn btn-solid" href="tel:+201140139103">
+            <svg><use href="#i-phone"/></svg>
+            <span data-ar="اتصل الآن" data-en="Call now">اتصل الآن</span>
+          </a>
+        </div>
+      </div>
+
+      <ul class="contact-list">
+        <li>
+          <span class="c-ico"><svg><use href="#i-pin"/></svg></span>
+          <div>
+            <h3 data-ar="العنوان" data-en="Address">العنوان</h3>
+            <p data-ar="٢ شارع دار المناسبات، خلف المحكمة الدستورية العليا، المعادي" data-en="2 Dar El-Monasabat St., behind the Supreme Constitutional Court, Maadi">٢ شارع دار المناسبات، خلف المحكمة الدستورية العليا، المعادي</p>
+            <a class="c-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%A2%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A" target="_blank" rel="noopener"><span data-ar="الاتجاهات على الخريطة" data-en="Directions on the map">الاتجاهات على الخريطة</span><svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li>
+          <span class="c-ico"><svg><use href="#i-phone"/></svg></span>
+          <div>
+            <h3 data-ar="الهاتف" data-en="Phone">الهاتف</h3>
+            <p class="c-phones"><a href="tel:+201140139103" dir="ltr">01140139103</a><a href="tel:+201097682755" dir="ltr">01097682755</a></p>
+            <span class="c-sub" data-ar="للاستفسار والحجز" data-en="For enquiries and booking">للاستفسار والحجز</span>
+          </div>
+        </li>
+        <li>
+          <span class="c-ico"><svg><use href="#i-wa"/></svg></span>
+          <div>
+            <h3 data-ar="واتساب" data-en="WhatsApp">واتساب</h3>
+            <p data-ar="أرسل رسالة وسنرد عليك" data-en="Send a message and we will reply">أرسل رسالة وسنرد عليك</p>
+            <a class="c-link" href="https://wa.me/201140139103" target="_blank" rel="noopener"><span data-ar="افتح المحادثة" data-en="Open the chat">افتح المحادثة</span><svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li>
+          <span class="c-ico"><svg><use href="#i-fb"/></svg></span>
+          <div>
+            <h3 data-ar="فيسبوك" data-en="Facebook">فيسبوك</h3>
+            <p class="c-fb">
+              <a href="https://www.facebook.com/share/1ACs14TeeY/" target="_blank" rel="noopener" data-ar="صفحة المركز" data-en="The center's page">صفحة المركز</a>
+              <a href="https://www.facebook.com/share/1AFspeQrXf/" target="_blank" rel="noopener" data-ar="صفحة الدكتور" data-en="The doctor's page">صفحة الدكتور</a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="map-card reveal">
+      <div class="map-head">
+        <h3 data-ar="موقعنا على الخريطة" data-en="Find us on the map">موقعنا على الخريطة</h3>
+        <a class="c-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%A2%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A" target="_blank" rel="noopener"><span data-ar="افتح في خرائط جوجل" data-en="Open in Google Maps">افتح في خرائط جوجل</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="map-frame" id="mapFrame">
+        <iframe title="خريطة موقع مركز مكعبات للتدخل المبكر في المعادي" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://www.google.com/maps?q=%D9%A2%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9&amp;output=embed&amp;hl=ar&amp;z=16"></iframe>
+      </div>
+      <p class="map-note" data-ar="الخريطة تعرض نتيجة البحث عن العنوان على خرائط جوجل، ويمكنك فتحها في تطبيق الخرائط للاتجاهات." data-en="The map shows the Google Maps result for this address. Open it in the Maps app for directions.">الخريطة تعرض نتيجة البحث عن العنوان على خرائط جوجل، ويمكنك فتحها في التطبيق للاتجاهات.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img class="only-light" src="logo-lockup.webp" width="1000" height="674" alt="مركز مكعبات للتدخل المبكر" loading="lazy">
+      <img class="only-dark" src="logo-lockup-dark.webp" width="1000" height="674" alt="" aria-hidden="true" loading="lazy">
+      <p data-ar="مركز للتدخل المبكر وصعوبات التعلم والتأهيل التخاطبي وتأهيل التوحد، في المعادي." data-en="A center for early intervention, learning difficulties, speech rehabilitation and autism rehabilitation, in Maadi.">مركز للتدخل المبكر وصعوبات التعلم والتأهيل التخاطبي وتأهيل التوحد، في المعادي.</p>
+    </div>
+
+    <nav class="foot-col" aria-label="روابط الموقع">
+      <h4 data-ar="الموقع" data-en="Site">الموقع</h4>
+      <a href="#about" data-ar="عن التدخل المبكر" data-en="About early intervention">عن التدخل المبكر</a>
+      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+      <a href="#steps" data-ar="كيف نعمل" data-en="How it works">كيف نعمل</a>
+      <a href="#doctor" data-ar="الدكتور" data-en="The doctor">الدكتور</a>
+      <a href="#faq" data-ar="أسئلة متكررة" data-en="Questions">أسئلة متكررة</a>
+    </nav>
+
+    <div class="foot-col">
+      <h4 data-ar="تواصل" data-en="Contact">تواصل</h4>
+      <a href="tel:+201140139103" dir="ltr">01140139103</a>
+      <a href="tel:+201097682755" dir="ltr">01097682755</a>
+      <a href="https://wa.me/201140139103" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a>
+      <a href="https://www.facebook.com/share/1ACs14TeeY/" target="_blank" rel="noopener" data-ar="فيسبوك المركز" data-en="Center Facebook">فيسبوك المركز</a>
+      <a href="https://www.facebook.com/share/1AFspeQrXf/" target="_blank" rel="noopener" data-ar="فيسبوك الدكتور" data-en="Doctor Facebook">فيسبوك الدكتور</a>
+    </div>
+
+    <div class="foot-col">
+      <h4 data-ar="العنوان" data-en="Address">العنوان</h4>
+      <p data-ar="٢ شارع دار المناسبات، خلف المحكمة الدستورية العليا، المعادي" data-en="2 Dar El-Monasabat St., behind the Supreme Constitutional Court, Maadi">٢ شارع دار المناسبات، خلف المحكمة الدستورية العليا، المعادي</p>
+      <a class="foot-top" href="#top"><span data-ar="إلى الأعلى" data-en="Back to top">إلى الأعلى</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <span data-ar="© مركز مكعبات للتدخل المبكر · المعادي" data-en="© Mokaabat Center for Early Intervention · Maadi">© مركز مكعبات للتدخل المبكر · المعادي</span>
+    <span data-ar="مكعب فوق مكعب" data-en="Cube upon cube">مكعب فوق مكعب</span>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/201140139103" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+  <svg><use href="#i-wa"/></svg>
+  <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
+</a>
+
+<script src="app.js" defer></script>
+</body>
+</html>
