@@ -9,4 +9,36 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://mokaabat.gleeze.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mokaabat.gleeze.com/"/>
   </url>
+  <url>
+    <loc>https://mokaabat.gleeze.com/services.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mokaabat.gleeze.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mokaabat.gleeze.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://mokaabat.gleeze.com/about.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mokaabat.gleeze.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mokaabat.gleeze.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://mokaabat.gleeze.com/doctor.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mokaabat.gleeze.com/doctor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mokaabat.gleeze.com/doctor.html"/>
+  </url>
+  <url>
+    <loc>https://mokaabat.gleeze.com/contact.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mokaabat.gleeze.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mokaabat.gleeze.com/contact.html"/>
+  </url>
 </urlset>
