@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <link rel="canonical" href="https://mokaabat.gleeze.com/">
 <link rel="alternate" hreflang="ar" href="https://mokaabat.gleeze.com/">
 <link rel="alternate" hreflang="x-default" href="https://mokaabat.gleeze.com/">
@@ -466,47 +466,35 @@
 
     <div class="hero-art reveal" data-d="2">
       <div class="cube-halo" aria-hidden="true"></div>
-      <div class="cube-stage" id="cubeStage">
-        <div class="cube" id="cube">
-          <div class="face face-p f1">
-            <span class="fc-n">01</span>
-            <b class="fc-t" data-ar="التقييم" data-en="Assessment">التقييم</b>
-            <span class="fc-s" data-ar="نقطة البداية" data-en="Starting point">نقطة البداية</span>
-            <span class="fc-row"><i></i><i></i><i></i></span>
+
+      <div class="cube-cluster" id="cubeCluster">
+        <div class="hc-slot s1">
+          <div class="hc hc-o" data-base-rx="-18" data-base-ry="-26">
+            <span class="cf cf-f">
+              <span class="cf-n">01</span>
+              <b class="cf-t" data-ar="التقييم أولاً" data-en="Assessment first">التقييم أولاً</b>
+              <span class="cf-s" data-ar="نقطة البداية" data-en="The starting point">نقطة البداية</span>
+              <span class="cf-row"><i></i><i></i><i></i></span>
+            </span>
+            <span class="cf cf-b"></span><span class="cf cf-r"></span><span class="cf cf-l"></span>
+            <span class="cf cf-u"></span><span class="cf cf-d"></span>
           </div>
-          <div class="face face-p f2">
-            <span class="fc-n">02</span>
-            <b class="fc-t" data-ar="اللغة والتواصل" data-en="Language">اللغة والتواصل</b>
-            <span class="fc-s" data-ar="الكلمة أولاً" data-en="Words first">الكلمة أولاً</span>
-            <span class="fc-row"><i></i><i></i><i></i></span>
-          </div>
-          <div class="face face-p f3">
-            <span class="fc-n">03</span>
-            <b class="fc-t" data-ar="المهارات الأكاديمية" data-en="Academics">المهارات الأكاديمية</b>
-            <span class="fc-s" data-ar="خطوة بخطوة" data-en="Step by step">خطوة بخطوة</span>
-            <span class="fc-row"><i></i><i></i><i></i></span>
-          </div>
-          <div class="face face-p f4">
-            <span class="fc-n">04</span>
-            <b class="fc-t" data-ar="العلاج الوظيفي" data-en="Occupational therapy">العلاج الوظيفي</b>
-            <span class="fc-s" data-ar="الحركة والحياة اليومية" data-en="Movement and daily life">الحركة والحياة اليومية</span>
-            <span class="fc-row"><i></i><i></i><i></i></span>
-          </div>
-          <div class="face face-p f5">
-            <span class="fc-n">05</span>
-            <b class="fc-t" data-ar="تعديل السلوك" data-en="Behaviour">تعديل السلوك</b>
-            <span class="fc-s" data-ar="بدائل أوضح" data-en="Clearer alternatives">بدائل أوضح</span>
-            <span class="fc-row"><i></i><i></i><i></i></span>
-          </div>
-          <div class="face face-p f6">
-            <span class="fc-n">06</span>
-            <b class="fc-t" data-ar="التكامل الحسي" data-en="Sensory integration">التكامل الحسي</b>
-            <span class="fc-s" data-ar="تنظيم الاستجابة" data-en="Regulating response">تنظيم الاستجابة</span>
-            <span class="fc-row"><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="hc-slot s2">
+          <div class="hc hc-y" data-base-rx="-14" data-base-ry="-34">
+            <span class="cf cf-f">
+              <span class="cf-n">02</span>
+              <b class="cf-t" data-ar="التدخل المبكر" data-en="Early intervention">التدخل المبكر</b>
+              <span class="cf-s" data-ar="قبل أن تتراكم الفجوات" data-en="Before the gaps pile up">قبل أن تتراكم الفجوات</span>
+              <span class="cf-row"><i></i><i></i><i></i></span>
+            </span>
+            <span class="cf cf-b"></span><span class="cf cf-r"></span><span class="cf cf-l"></span>
+            <span class="cf cf-u"></span><span class="cf cf-d"></span>
           </div>
         </div>
       </div>
-      <p class="cube-hint" data-ar="اسحب المكعب" data-en="Drag the cube">اسحب المكعب</p>
+
       <div class="float-blocks" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
   </div>
@@ -784,18 +772,12 @@
     <div class="svc-bar reveal">
       <div class="svc-bar-copy">
         <b data-ar="مش متأكد أي خدمة تناسب طفلك؟" data-en="Not sure which service fits your child?">مش متأكد أي خدمة تناسب طفلك؟</b>
-        <p data-ar="ابعتلنا على واتساب واحكيلنا باختصار عن طفلك، والمركز يوجهك للخدمة المناسبة. الموعد يُؤكَّد بعد التواصل." data-en="Message us on WhatsApp with a few words about your child and the center will point you to the right service. The appointment is confirmed after you get in touch.">ابعتلنا على واتساب واحكيلنا باختصار عن طفلك، والمركز يوجهك للخدمة المناسبة. الموعد يُؤكَّد بعد التواصل.</p>
+        <p data-ar="ابعتلنا على واتساب واحكيلنا باختصار عن طفلك، والمركز يوجهك للخدمة المناسبة. الموعد يُؤكَّد بعد التواصل." data-en="Send us a WhatsApp message with a short note about your child and the centre will point you to the right service. The appointment is confirmed after contact.">ابعتلنا على واتساب واحكيلنا باختصار عن طفلك، والمركز يوجهك للخدمة المناسبة. الموعد يُؤكَّد بعد التواصل.</p>
       </div>
-      <div class="svc-bar-actions">
-        <a class="btn btn-svc" href="https://wa.me/201140139103" target="_blank" rel="noopener">
-          <svg><use href="#i-wa"/></svg>
-          <span data-ar="اطلب موعد" data-en="Request an appointment">اطلب موعد</span>
-        </a>
-        <a class="svc-wa" href="https://wa.me/201140139103" target="_blank" rel="noopener">
-          <svg><use href="#i-wa"/></svg>
-          <span data-ar="التواصل مع المركز عبر واتساب" data-en="Contact the center on WhatsApp">التواصل مع المركز عبر واتساب</span>
-        </a>
-      </div>
+      <a class="btn btn-svc" href="https://wa.me/201140139103" target="_blank" rel="noopener">
+        <svg><use href="#i-wa"/></svg>
+        <span data-ar="اطلب موعد" data-en="Request an appointment">اطلب موعد</span>
+      </a>
     </div>
 </div>
 </section>
@@ -917,38 +899,6 @@
   </div>
 </section>
 
-<section class="cubesec" id="cubes">
-  <div class="wrap cubesec-grid">
-    <div class="cubesec-copy">
-      <span class="eyebrow reveal"><i></i><span data-ar="فكرة المكعبات" data-en="The cube idea">فكرة المكعبات</span></span>
-      <h2 class="sec-title reveal" data-d="1" data-ar="طفل واحد، أوجه كثيرة" data-en="One child, many faces">طفل واحد، أوجه كثيرة</h2>
-      <p class="sec-lead reveal" data-d="2" data-ar="كل طفل يُنظر إليه من أكثر من زاوية: لغته، مهاراته الأكاديمية، حسّه، سلوكه، تواصله، واستقلاليته. المكعب يفتح وجهاً جديداً كل مرة، والخطة تجمع الأوجه كلها في اتجاه واحد." data-en="Every child is looked at from more than one angle: language, academic skills, sensory processing, behaviour, communication, independence. The cube opens a new face each time, and the plan holds all of them in one direction.">كل طفل يُنظر إليه من أكثر من زاوية: لغته، مهاراته الأكاديمية، حسّه، سلوكه، تواصله، واستقلاليته. المكعب يفتح وجهاً جديداً كل مرة، والخطة تجمع الأوجه كلها في اتجاه واحد.</p>
-      <ul class="cube-faces-list reveal" data-d="3">
-        <li><b>01</b><span data-ar="التقييم" data-en="Assessment">التقييم</span></li>
-        <li><b>02</b><span data-ar="اللغة والتواصل" data-en="Language">اللغة والتواصل</span></li>
-        <li><b>03</b><span data-ar="المهارات الأكاديمية" data-en="Academics">المهارات الأكاديمية</span></li>
-        <li><b>04</b><span data-ar="العلاج الوظيفي" data-en="Occupational therapy">العلاج الوظيفي</span></li>
-        <li><b>05</b><span data-ar="تعديل السلوك" data-en="Behaviour">تعديل السلوك</span></li>
-        <li><b>06</b><span data-ar="التكامل الحسي" data-en="Sensory integration">التكامل الحسي</span></li>
-      </ul>
-    </div>
-
-    <div class="cubesec-stage reveal" data-d="2">
-      <div class="stage-glow" aria-hidden="true"></div>
-      <div class="big-cube-wrap" id="bigCubeWrap" tabindex="0" role="img" aria-label="مكعب تفاعلي يمثل أوجه العمل داخل المركز">
-        <div class="big-cube" id="bigCube">
-          <div class="bface bf-1"><b>01</b><span data-ar="التقييم" data-en="Assessment">التقييم</span></div>
-          <div class="bface bf-2"><b>02</b><span data-ar="اللغة والتواصل" data-en="Language">اللغة والتواصل</span></div>
-          <div class="bface bf-3"><b>03</b><span data-ar="المهارات الأكاديمية" data-en="Academics">المهارات الأكاديمية</span></div>
-          <div class="bface bf-4"><b>04</b><span data-ar="العلاج الوظيفي" data-en="Occupational therapy">العلاج الوظيفي</span></div>
-          <div class="bface bf-5"><b>05</b><span data-ar="تعديل السلوك" data-en="Behaviour">تعديل السلوك</span></div>
-          <div class="bface bf-6"><b>06</b><span data-ar="التكامل الحسي" data-en="Sensory integration">التكامل الحسي</span></div>
-        </div>
-      </div>
-      <p class="cube-drag" data-ar="اسحب المكعب بإصبعك أو بالماوس" data-en="Drag the cube with your finger or mouse">اسحب المكعب بإصبعك أو بالماوس</p>
-    </div>
-  </div>
-</section>
 
 <section class="faq" id="faq">
   <div class="wrap faq-wrap">
@@ -1048,41 +998,38 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-grid">
+  <div class="wrap foot-in">
     <div class="foot-brand">
       <img class="only-light" src="logo-lockup.webp" width="1000" height="674" alt="مركز مكعبات للتدخل المبكر" loading="lazy">
       <img class="only-dark" src="logo-lockup-dark.webp" width="1000" height="674" alt="" aria-hidden="true" loading="lazy">
-      <p data-ar="مركز للتدخل المبكر وصعوبات التعلم والتأهيل التخاطبي وتأهيل التوحد، في المعادي." data-en="A center for early intervention, learning difficulties, speech rehabilitation and autism rehabilitation, in Maadi.">مركز للتدخل المبكر وصعوبات التعلم والتأهيل التخاطبي وتأهيل التوحد، في المعادي.</p>
+      <p data-ar="مركز للتدخل المبكر وصعوبات التعلم والتأهيل التخاطبي وتأهيل التوحد، في المعادي." data-en="A centre for early intervention, learning difficulties, speech rehabilitation and autism rehabilitation, in Maadi.">مركز للتدخل المبكر وصعوبات التعلم والتأهيل التخاطبي وتأهيل التوحد، في المعادي.</p>
     </div>
-
-    <nav class="foot-col" aria-label="روابط الموقع">
-      <h4 data-ar="الموقع" data-en="Site">الموقع</h4>
-      <a href="#about" data-ar="عن التدخل المبكر" data-en="About early intervention">عن التدخل المبكر</a>
-      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
-      <a href="#steps" data-ar="كيف نعمل" data-en="How it works">كيف نعمل</a>
-      <a href="#doctor" data-ar="الدكتور" data-en="The doctor">الدكتور</a>
-      <a href="#faq" data-ar="أسئلة متكررة" data-en="Questions">أسئلة متكررة</a>
-    </nav>
 
     <div class="foot-col">
       <h4 data-ar="تواصل" data-en="Contact">تواصل</h4>
       <a href="tel:+201140139103" dir="ltr">01140139103</a>
       <a href="tel:+201097682755" dir="ltr">01097682755</a>
       <a href="https://wa.me/201140139103" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a>
-      <a href="https://www.facebook.com/share/1ACs14TeeY/" target="_blank" rel="noopener" data-ar="فيسبوك المركز" data-en="Center Facebook">فيسبوك المركز</a>
-      <a href="https://www.facebook.com/share/1AFspeQrXf/" target="_blank" rel="noopener" data-ar="فيسبوك الدكتور" data-en="Doctor Facebook">فيسبوك الدكتور</a>
     </div>
 
     <div class="foot-col">
-      <h4 data-ar="العنوان" data-en="Address">العنوان</h4>
+      <h4 data-ar="المكان والحسابات" data-en="Place and pages">المكان والحسابات</h4>
       <p data-ar="٢ شارع دار المناسبات، خلف المحكمة الدستورية العليا، المعادي" data-en="2 Dar El-Monasabat St., behind the Supreme Constitutional Court, Maadi">٢ شارع دار المناسبات، خلف المحكمة الدستورية العليا، المعادي</p>
-      <a class="foot-top" href="#top"><span data-ar="إلى الأعلى" data-en="Back to top">إلى الأعلى</span><svg><use href="#i-arrow"/></svg></a>
+      <a href="https://www.facebook.com/share/1ACs14TeeY/" target="_blank" rel="noopener" data-ar="فيسبوك المركز" data-en="Center on Facebook">فيسبوك المركز</a>
+      <a href="https://www.facebook.com/share/1AFspeQrXf/" target="_blank" rel="noopener" data-ar="فيسبوك الدكتور" data-en="Doctor on Facebook">فيسبوك الدكتور</a>
     </div>
   </div>
 
   <div class="wrap foot-bottom">
+    <nav class="foot-nav" aria-label="روابط الموقع">
+      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+      <a href="#steps" data-ar="كيف نعمل" data-en="How it works">كيف نعمل</a>
+      <a href="#doctor" data-ar="الدكتور" data-en="The doctor">الدكتور</a>
+      <a href="#faq" data-ar="أسئلة" data-en="Questions">أسئلة</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+    </nav>
     <span data-ar="© مركز مكعبات للتدخل المبكر · المعادي" data-en="© Mokaabat Center for Early Intervention · Maadi">© مركز مكعبات للتدخل المبكر · المعادي</span>
-    <span data-ar="مكعب فوق مكعب" data-en="Cube upon cube">مكعب فوق مكعب</span>
+    <a class="foot-top" href="#top"><span data-ar="إلى الأعلى" data-en="Back to top">إلى الأعلى</span><svg><use href="#i-arrow"/></svg></a>
   </div>
 </footer>
 
@@ -1137,6 +1084,6 @@
 </div>
 <div class="a11y-guide" id="a11yGuide" aria-hidden="true"></div>
 
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11" defer></script>
 </body>
 </html>
