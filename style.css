@@ -457,6 +457,7 @@ section,.strip,.foot{position:relative;z-index:1}
 .foot-col h4{font-size:.82rem;font-family:var(--f-body);font-weight:700;letter-spacing:.1em;
   text-transform:uppercase;color:#F7C21B;margin-block-end:4px}
 .foot-col a,.foot-col p{color:#D9C9CE;font-size:.92rem;transition:color .3s}
+.foot-col a[dir="ltr"]{align-self:flex-start}
 .foot-col a:hover{color:#F7C21B}
 .foot-top{display:inline-flex;align-items:center;gap:6px;margin-block-start:6px;color:#F7C21B !important;font-weight:600}
 .foot-top svg{width:15px;height:15px;transform:rotate(90deg)}
