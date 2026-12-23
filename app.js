@@ -154,39 +154,50 @@
     track.innerHTML = track.innerHTML + track.innerHTML;
   }
 
-  /* ---------- hero cubes: pointer parallax + idle sway ---------- */
-  var cluster = document.getElementById('cubeCluster');
-  if (cluster) {
-    var hcubes = cluster.querySelectorAll('.hc');
-    var mx = 0, my = 0, sx = 0, sy = 0, clock = 0;
-    function paintCubes() {
-      for (var i = 0; i < hcubes.length; i++) {
-        var el = hcubes[i];
-        if (el.classList.contains('hc-photo')) continue;
-        var k = (i % 2 === 0) ? 1 : -1;
-        var brx = parseFloat(el.getAttribute('data-base-rx')) || -18;
-        var bry = parseFloat(el.getAttribute('data-base-ry')) || -26;
-        el.style.transform = 'rotateX(' + (brx + sy * k).toFixed(2) + 'deg) rotateY(' +
-          (bry + sx * k).toFixed(2) + 'deg)';
-      }
+  /* ---------- hero cube: drag to turn 360, else it turns on its own ---------- */
+  var heroCube = document.getElementById('heroCube');
+  if (heroCube) {
+    var slot = heroCube.parentNode;
+    var crx = -14, cry = 0, spin = 0, drag = false, lx = 0, ly = 0, wasDrag = false;
+    var autoSpeed = 0.16;
+    function paintCube() {
+      heroCube.style.transform = 'rotateX(' + crx.toFixed(2) + 'deg) rotateY(' + cry.toFixed(2) + 'deg)';
     }
-    window.addEventListener('pointermove', function (e) {
-      var r = cluster.getBoundingClientRect();
-      if (!r.width) return;
-      mx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * 0.85)));
-      my = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * 0.85)));
-    }, { passive: true });
-    (function cubeLoop() {
+    function loopCube() {
       if (!document.documentElement.classList.contains('a11y-nomotion')) {
-        clock += 0.008;
-        var tx = mx * 11 + Math.sin(clock) * 2.8;
-        var ty = my * -8 + Math.cos(clock * 0.8) * 2.2;
-        sx += (tx - sx) * 0.07;
-        sy += (ty - sy) * 0.07;
-        paintCubes();
+        if (!drag) {
+          cry += autoSpeed + spin;
+          spin *= 0.94;
+          if (Math.abs(spin) < 0.01) spin = 0;
+          crx += ((-14) - crx) * 0.05;
+        }
+        paintCube();
       }
-      requestAnimationFrame(cubeLoop);
-    })();
+      requestAnimationFrame(loopCube);
+    }
+    slot.addEventListener('pointerdown', function (e) {
+      drag = true; wasDrag = false; lx = e.clientX; ly = e.clientY;
+      if (slot.setPointerCapture) { try { slot.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    slot.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - lx, dy = e.clientY - ly;
+      lx = e.clientX; ly = e.clientY;
+      if (Math.abs(dx) + Math.abs(dy) > 2) wasDrag = true;
+      cry += dx * 0.55;
+      crx = Math.max(-55, Math.min(45, crx - dy * 0.35));
+      spin = dx * 0.06;
+      paintCube();
+    });
+    function endCubeDrag() { drag = false; }
+    slot.addEventListener('pointerup', endCubeDrag);
+    slot.addEventListener('pointercancel', endCubeDrag);
+    slot.addEventListener('pointerleave', function () { if (drag) endCubeDrag(); });
+    slot.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { cry -= 15; paintCube(); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { cry += 15; paintCube(); e.preventDefault(); }
+    });
+    loopCube();
   }
 
   /* ---------- details: keep one open per group ---------- */
