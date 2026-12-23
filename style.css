@@ -552,9 +552,8 @@ section,.strip,.foot{position:relative;z-index:1}
   .hero{padding-block-start:92px;padding-block-end:28px}
   .scroll-hint{display:none}
 }
+/* motion is on by default: the accessibility panel is the control for turning it off */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
-    transition-duration:.001ms !important;scroll-behavior:auto !important}
   .reveal,.hero-copy > *,.hero-art{opacity:1 !important;transform:none !important}
 }
 
@@ -929,17 +928,32 @@ body.menu-open .menu,[dir="ltr"] body.menu-open .menu{clip-path:inset(0 0 0 0)}
 @media (max-width:920px){.hero-doc{inset-block-end:0;inset-inline-start:auto;inset-inline-end:4px}}
 
 /* ================= v17: living icons, living logo ================= */
-.brand img{animation:logoBob 6s ease-in-out infinite;transform-origin:50% 85%;will-change:transform}
-.foot-brand img{animation:logoBob 7.5s ease-in-out infinite;transform-origin:50% 85%}
-@keyframes logoBob{0%,100%{transform:translateY(0) rotate(0) scale(1)}28%{transform:translateY(-4px) rotate(-4deg) scale(1.03)}55%{transform:translateY(0) rotate(3deg) scale(1)}78%{transform:translateY(-2px) rotate(-1.5deg) scale(1.02)}}
+.brand{position:relative;display:inline-flex}
+.brand img{animation:logoDance 4.6s cubic-bezier(.34,1.35,.4,1) infinite;transform-origin:50% 82%;will-change:transform}
+.foot-brand{position:relative}
+.foot-brand img{animation:logoDance 5.4s cubic-bezier(.34,1.35,.4,1) infinite;transform-origin:50% 82%}
+@keyframes logoDance{
+  0%{transform:rotate(0) scale(1) translateY(0)}
+  10%{transform:rotate(-11deg) scale(1.13) translateY(-4px)}
+  24%{transform:rotate(8deg) scale(1.05) translateY(0)}
+  38%{transform:rotate(-5deg) scale(1.02)}
+  52%{transform:rotate(0) scale(1) translateY(0)}
+  100%{transform:rotate(0) scale(1) translateY(0)}
+}
+.brand::after{content:"";position:absolute;inset:-6px;border-radius:12px;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%);
+  background-size:260% 100%;background-position:120% 0;mix-blend-mode:screen;
+  animation:logoSweep 4.6s ease-in-out infinite}
+@keyframes logoSweep{0%,30%{background-position:120% 0}70%,100%{background-position:-40% 0}}
 .brand:hover img,.foot-brand:hover img{animation:logoPop .8s cubic-bezier(.2,.8,.2,1)}
 @keyframes logoPop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.12) rotate(-7deg)}100%{transform:scale(1) rotate(0)}}
-.svc-ico{transition:transform .35s ease}
-.svc-ico svg{animation:icoBob 5s ease-in-out infinite;transform-origin:50% 50%}
+.svc-ico{transition:transform .35s ease;animation:icoTile 3.4s ease-in-out infinite}
+@keyframes icoTile{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--orange) 14%,transparent)}}
+.svc-ico svg{animation:icoBob 3.4s ease-in-out infinite;transform-origin:50% 50%}
 .svc:nth-child(2n) .svc-ico svg{animation-delay:-1.3s}
 .svc:nth-child(3n) .svc-ico svg{animation-delay:-2.6s}
 .svc:nth-child(4n) .svc-ico svg{animation-delay:-3.7s}
-@keyframes icoBob{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-3.5px) rotate(-7deg)}70%{transform:translateY(1px) rotate(3deg)}}
+@keyframes icoBob{0%,100%{transform:translateY(0) rotate(0) scale(1)}22%{transform:translateY(-5px) rotate(-15deg) scale(1.12)}46%{transform:translateY(0) rotate(0) scale(1.04)}70%{transform:translateY(-3px) rotate(13deg) scale(1.09)}}
 .svc:hover .svc-ico svg{animation:icoSpin .75s cubic-bezier(.2,.8,.2,1)}
 @keyframes icoSpin{0%{transform:rotate(0) scale(1)}55%{transform:rotate(-22deg) scale(1.14)}100%{transform:rotate(0) scale(1)}}
 .menu-list a svg,.menu-chips a svg,.menu-wa svg{animation:icoBob 4.6s ease-in-out infinite}
